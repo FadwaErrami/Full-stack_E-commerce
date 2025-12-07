@@ -1,0 +1,28 @@
+<div class="login-container">
+  <form (ngSubmit)="login()">
+    <input 
+      [(ngModel)]="email" 
+      name="email" 
+      type="email" 
+      placeholder="Email" 
+      required 
+    />
+    <input 
+      [(ngModel)]="password" 
+      name="password" 
+      type="password" 
+      placeholder="Password" 
+      required 
+    />
+    
+    <div *ngIf="error" class="error">{{ error }}</div>
+    
+    <button type="submit">Login</button>
+  </form>
+
+  <app-google-login></app-google-login>
+
+  <p class="register-link">
+    <a routerLink="/register">Don't have an account? Register</a>
+  </p>
+</div>
